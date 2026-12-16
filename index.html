@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a45" />
+  <title>HarakaPay | M-Pesa Collections</title>
+  <style>
+    :root{--navy:#101a45;--ink:#18213f;--muted:#71809c;--line:#e7ebf4;--purple:#6d4aff;--blue:#2878ff;--green:#079b69;--red:#d83c55;--amber:#b77912}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 8%,#e9e4ff 0,transparent 28%),radial-gradient(circle at 92% 18%,#d9f4ff 0,transparent 26%),#f5f7fc}
+    .top{background:linear-gradient(115deg,#101a45,#273b82 60%,#6547d8);color:white;padding:24px max(20px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.5px;font-size:21px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#fff,#b7d7ff);color:#382a9b;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 22px #080f3533}.secure{font-size:12px;color:#e1e9ff;background:#ffffff17;border:1px solid #ffffff35;padding:8px 12px;border-radius:99px}
+    main{max-width:1100px;margin:36px auto;padding:0 20px 50px}.intro{text-align:center;margin-bottom:28px}.eyebrow{color:#6749dd;font-size:11px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}.intro h1{font-size:clamp(28px,5vw,43px);letter-spacing:-1.5px;margin:9px 0 8px;color:#121d49}.intro p{color:var(--muted);margin:0;font-size:14px}
+    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}.panel{background:#fff;border:1px solid #e9edf6;border-radius:23px;padding:26px;box-shadow:0 18px 50px #263a6810}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;background:#f1f3fa;border-radius:14px;margin-bottom:24px}.tab{border:0;padding:12px 8px;border-radius:10px;background:transparent;color:#77819a;font-weight:800;cursor:pointer}.tab.active{background:white;color:#4734bd;box-shadow:0 3px 12px #1d2a5012}.section-title{font-size:19px;font-weight:850;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 22px}.field{margin:17px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:8px;color:#34405e}.input-wrap{position:relative}.prefix{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:13px;color:#8290a8;font-weight:800}.field input{width:100%;height:51px;border:1.5px solid #e2e7f0;border-radius:12px;padding:0 14px;font:600 15px inherit;color:var(--ink);outline:none;transition:.2s;background:#fbfcff}.field input:focus{border-color:#7960ed;box-shadow:0 0 0 4px #7960ed17;background:#fff}.hint{font-size:11px;color:#8792a9;margin-top:7px}.amount-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}.quick{border:1px solid #e4e9f2;background:#fff;color:#5b6680;border-radius:9px;padding:9px 4px;font-size:12px;font-weight:800;cursor:pointer}.quick:hover{border-color:#8068ed;color:#6247d5;background:#f8f6ff}.submit{width:100%;border:0;border-radius:13px;padding:15px 18px;background:linear-gradient(100deg,#6348e8,#2878ff);color:white;font-size:14px;font-weight:850;cursor:pointer;box-shadow:0 10px 22px #6048df35;transition:.2s}.submit:hover{transform:translateY(-1px);box-shadow:0 13px 25px #6048df48}.submit:disabled{opacity:.6;cursor:not-allowed;transform:none}.fine{font-size:11px;color:#909bb0;text-align:center;line-height:1.5;margin:12px 0 0}
+    .side{background:linear-gradient(150deg,#151f50,#263d83);color:white;overflow:hidden;position:relative}.side:after{content:'';position:absolute;width:240px;height:240px;border:1px solid #ffffff16;border-radius:50%;right:-105px;top:-110px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}.side h2{font-size:19px;margin:0 0 6px}.side .sub{color:#c4cfee;margin-bottom:22px}.step{display:flex;gap:13px;align-items:flex-start;margin:19px 0;position:relative;z-index:1}.num{flex:0 0 29px;height:29px;border-radius:10px;background:#ffffff17;border:1px solid #ffffff2c;display:grid;place-items:center;font-size:12px;font-weight:900;color:#dbe5ff}.step b{display:block;font-size:13px;margin:1px 0 4px}.step span{font-size:11px;color:#c4cfee;line-height:1.5}.status-box{margin-top:23px;padding:15px;border:1px solid #ffffff26;background:#ffffff0d;border-radius:14px;font-size:12px;color:#d9e3ff;line-height:1.55}.status-box strong{display:block;color:white;margin-bottom:4px}
+    .notice{display:none;position:fixed;z-index:9999;top:18px;right:18px;width:min(430px,calc(100vw - 28px));margin:0;border-radius:16px;padding:16px 18px 13px;font-size:13px;line-height:1.5;border:1px solid;box-shadow:0 18px 55px #17234a2b;backdrop-filter:blur(14px)}.notice.show{display:block;animation:toastIn .28s cubic-bezier(.2,.8,.2,1)}.notice strong{display:block;font-size:14px;margin:0 28px 4px 0}.notice pre{max-height:180px;overflow:auto}.notice-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.notice-close{border:0;background:#0000000c;color:inherit;border-radius:8px;width:27px;height:27px;font-size:18px;line-height:1;cursor:pointer;flex:0 0 27px}.notice-meta{display:flex;justify-content:space-between;gap:10px;font-size:10px;opacity:.78;margin-top:10px}.notice-track{height:3px;background:#00000012;border-radius:9px;overflow:hidden;margin-top:7px}.notice-track span{display:block;height:100%;width:100%;background:currentColor;transform-origin:left;animation:noticeLife var(--notice-duration,8s) linear forwards}.notice.success{background:#eafaf3;border-color:#bcebd5;color:#08774f}.notice.error{background:#fff0f2;border-color:#ffd0d7;color:#a6223c}.notice.info{background:#eef4ff;border-color:#cbdcff;color:#244fa8}.notice.warning{background:#fff8e8;border-color:#f6dfaa;color:#87580a}.notice pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px ui-monospace,monospace;margin:8px 0 0;color:inherit}.progress{display:none;margin-top:20px;border:1px solid var(--line);border-radius:15px;padding:17px;background:#fbfcff}.progress.show{display:block;animation:slide .25s ease}.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.progress-head strong{font-size:13px}.timer{font-size:12px;font-weight:850;color:#6749dd;font-variant-numeric:tabular-nums}.bar{height:7px;background:#e9edf7;border-radius:99px;overflow:hidden;margin:14px 0}.bar span{display:block;height:100%;width:8%;background:linear-gradient(90deg,#6848e8,#2b86ff);border-radius:99px;transition:width .5s}.progress-steps{display:grid;gap:10px}.pstep{font-size:12px;color:#8a95aa;display:flex;gap:9px;align-items:center}.dot{width:19px;height:19px;border-radius:50%;border:1.5px solid #d8deea;display:grid;place-items:center;font-size:10px}.pstep.active{color:#4937bd;font-weight:800}.pstep.done{color:#07865b}.pstep.done .dot{background:#e3f8ef;border-color:#a7e4c9}.spinner{width:15px;height:15px;border:2px solid #d7d0ff;border-top-color:#6548e8;border-radius:50%;display:inline-block;animation:spin .8s linear infinite;vertical-align:middle;margin-right:7px}.receipt{display:none;margin-top:17px;padding:17px;border:1px dashed #a9dfc6;background:#f1fcf6;border-radius:14px}.receipt.show{display:block}.receipt h3{color:#08774f;margin:0 0 12px;font-size:15px}.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #dcefe4;font-size:11px}.receipt-row:last-child{border:0}.receipt-row span{color:#728778}.receipt-row b{text-align:right;color:#205a42;overflow-wrap:anywhere}.copy{margin-top:12px;background:#fff;border:1px solid #bce5ce;color:#08774f;padding:8px 12px;border-radius:9px;font-weight:800;font-size:11px;cursor:pointer}.footer{text-align:center;color:#98a2b5;font-size:11px;margin-top:28px}.hidden{display:none!important}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes slide{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes toastIn{from{opacity:0;transform:translate3d(0,-12px,0) scale(.98)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}@keyframes noticeLife{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+    @media(max-width:780px){.layout{grid-template-columns:1fr}.top{padding:18px 20px}.panel{padding:21px}.side{order:2}main{margin:25px auto}.intro{margin-bottom:20px}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="brand"><div class="logo">H</div>HarakaPay</div><div class="secure">✦ Secure M-Pesa collections</div></header>
+  <main>
+    <div class="intro"><div class="eyebrow">Fast · Simple · Reliable</div><h1>Make a payment</h1><p>Pay securely using your M-Pesa registered mobile number.</p></div>
+    <div class="layout">
+      <section class="panel">
+        <div id="notice" class="notice" role="alert" aria-live="polite"></div>
+        <div class="tabs" role="tablist"><button class="tab active" id="stkTab" type="button" role="tab" aria-selected="true">STK Push</button><button class="tab" id="depositTab" type="button" role="tab" aria-selected="false">Wallet collection</button></div>
+        <h2 class="section-title" id="formTitle">Pay with M-Pesa</h2><p class="sub" id="formSub">Enter your phone number and amount. An M-Pesa prompt will be sent to your phone.</p>
+        <form id="paymentForm" novalidate>
+          <div class="field"><label for="phone">M-Pesa phone number</label><div class="input-wrap"><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="07XXXXXXXX or 7XXXXXXXX" maxlength="10" pattern="(?:07|7)[0-9]{8}" aria-describedby="phoneHint" required /></div><div class="hint" id="phoneHint">Enter 07XXXXXXXX or 7XXXXXXXX. The +254 country code is added automatically when sent.</div></div>
+          <div class="field"><label for="amount">Amount (KES)</label><div class="input-wrap"><span class="prefix">KES</span><input id="amount" name="amount" type="number" inputmode="numeric" min="1" max="250000" step="1" placeholder="100" required /></div><div class="amount-grid"><button class="quick" type="button" data-amount="50">KES 50</button><button class="quick" type="button" data-amount="100">KES 100</button><button class="quick" type="button" data-amount="200">KES 200</button><button class="quick" type="button" data-amount="500">KES 500</button></div><div class="hint" id="amountHint">Minimum KES 1 · Maximum KES 250,000.</div></div>
+          <button class="submit" id="payButton" type="submit">Send STK prompt →</button><p class="fine">You will enter your M-Pesa PIN securely on your own phone. Never share your PIN here.</p>
+        </form>
+        <div class="progress" id="progress" aria-live="polite"><div class="progress-head"><strong><span class="spinner" id="loadingIcon"></span><span id="progressTitle">Contacting Lipa Haraka…</span></strong><span class="timer" id="timer">00:00</span></div><div class="bar"><span id="barFill"></span></div><div class="progress-steps"><div class="pstep active" id="s1"><span class="dot">1</span> Request submitted to payment provider</div><div class="pstep" id="s2"><span class="dot">2</span> STK prompt sent to your phone</div><div class="pstep" id="s3"><span class="dot">3</span> Enter your M-Pesa PIN on your phone</div><div class="pstep" id="s4"><span class="dot">4</span> Waiting for final payment confirmation</div></div><p class="hint" id="progressHint">Please keep this page open. The payment provider will send the final result.</p></div>
+        <div class="receipt" id="receipt"><h3>✓ Payment receipt</h3><div id="receiptRows"></div><button class="copy" id="copyReceipt" type="button">Copy receipt details</button></div>
+      </section>
+      <aside class="panel side"><h2>How it works</h2><p class="sub">A simple and secure M-Pesa checkout experience.</p><div class="step"><div class="num">01</div><div><b>Enter your details</b><span>Provide the M-Pesa number and amount you want to pay.</span></div></div><div class="step"><div class="num">02</div><div><b>Receive the STK prompt</b><span>We request a payment prompt from Lipa Haraka and send it to your phone.</span></div></div><div class="step"><div class="num">03</div><div><b>Enter your PIN privately</b><span>Check your phone and enter your M-Pesa PIN only in the official prompt.</span></div></div><div class="step"><div class="num">04</div><div><b>Get confirmation</b><span>We wait for the provider's final callback before showing payment success.</span></div></div><div class="status-box"><strong>🔒 Your PIN stays private</strong>HarakaPay never asks you to type or send your M-Pesa PIN on this website.</div></aside>
+    </div>
+    <div class="footer">Powered by Lipa Haraka · Secure payment processing</div>
+  </main>
+<script>
+  // Replace this placeholder with your deployed Node.js backend URL (no trailing slash).
+  const BACKEND_URL = 'https://server-2nmp.onrender.com';
+  const $ = (id) => document.getElementById(id);
+  let mode = 'stk';
+  let pollTimer = null;
+  let elapsedTimer = null;
+  let startedAt = 0;
+  let activeCheckoutId = null;
+  let receiptText = '';
+  let noticeTimeout = null;
+  let noticeCountdown = null;
+
+  // Accept local Kenyan mobile format only; convert to international format for the API.
+  function normalizeKenyanPhone(value) {
+    const digits = String(value || '').replace(/\D/g, '');
+    if (/^07[0-9]{8}$/.test(digits)) return `254${digits.slice(1)}`;
+    if (/^7[0-9]{8}$/.test(digits)) return `254${digits}`;
+    return null;
+  }
+
+  function showNotice(type, title, message, raw = null) {
+    const box = $('notice');
+    if (noticeTimeout) clearTimeout(noticeTimeout);
+    if (noticeCountdown) clearInterval(noticeCountdown);
+    const duration = type === 'error' ? 14000 : type === 'warning' ? 12000 : type === 'success' ? 8500 : 10000;
+    box.style.setProperty('--notice-duration', `${duration}ms`);
+    box.className = `notice show ${type}`;
+    box.replaceChildren();
+    const top = document.createElement('div'); top.className = 'notice-top';
+    const content = document.createElement('div'); content.style.flex = '1';
+    const strong = document.createElement('strong'); strong.textContent = title;
+    const line = document.createElement('div'); line.textContent = message;
+    content.append(strong, line); top.append(content);
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'notice-close'; close.setAttribute('aria-label','Dismiss notification'); close.textContent = '×'; close.addEventListener('click', clearNotice); top.append(close); box.append(top);
+    if (raw) { const pre = document.createElement('pre'); pre.textContent = typeof raw === 'string' ? raw : JSON.stringify(raw, null, 2); box.append(pre); }
+    const meta = document.createElement('div'); meta.className = 'notice-meta';
+    const timerLabel = document.createElement('span'); timerLabel.textContent = 'This notification will close in';
+    const timerValue = document.createElement('b'); timerValue.textContent = `${Math.ceil(duration/1000)}s`;
+    meta.append(timerLabel, timerValue); box.append(meta);
+    const track = document.createElement('div'); track.className = 'notice-track';
+    const fill = document.createElement('span'); track.append(fill); box.append(track);
+    let remaining = Math.ceil(duration/1000); noticeCountdown = setInterval(() => { remaining--; timerValue.textContent = `${Math.max(0,remaining)}s`; if (remaining <= 0) clearInterval(noticeCountdown); }, 1000);
+    noticeTimeout = setTimeout(() => { box.classList.remove('show'); setTimeout(() => { if (!box.classList.contains('show')) box.replaceChildren(); }, 250); }, duration);
+  }
+  function clearNotice(){
+    if (noticeTimeout) clearTimeout(noticeTimeout);
+    if (noticeCountdown) clearInterval(noticeCountdown);
+    noticeTimeout = null; noticeCountdown = null;
+    const box = $('notice'); box.className='notice'; box.replaceChildren();
+  }
+  function formatTime(seconds){ return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`; }
+  function setStep(n){
+    for(let i=1;i<=4;i++){ const el=$(`s${i}`); el.className='pstep'+(i<n?' done':i===n?' active':''); el.querySelector('.dot').textContent=i<n?'✓':String(i); }
+    $('barFill').style.width = `${[8,35,62,84,100][Math.min(n,4)]}%`;
+  }
+  function stopTimers(){ if(pollTimer)clearInterval(pollTimer); if(elapsedTimer)clearInterval(elapsedTimer); pollTimer=null; elapsedTimer=null; }
+  function startProgress(){
+    $('progress').classList.add('show'); $('receipt').classList.remove('show'); $('progressTitle').textContent='Contacting Lipa Haraka…'; $('loadingIcon').classList.remove('hidden'); $('progressHint').textContent='Please keep this page open. The payment provider will send the final result.'; setStep(1); startedAt=Date.now(); $('timer').textContent='00:00';
+    elapsedTimer=setInterval(()=>{$('timer').textContent=formatTime(Math.floor((Date.now()-startedAt)/1000));},1000);
+  }
+  function showReceipt(data){
+    const rows=[['Status','SUCCESSFUL'],['Phone',data.phone||'—'],['Amount',`KES ${data.amount??'—'}`],['M-Pesa receipt',data.receipt||'Not supplied'],['Payment ID',data.paymentId||data.payment_id||'—'],['Checkout request ID',data.checkoutRequestId||data.checkout_request_id||activeCheckoutId||'—'],['Confirmed at',data.updatedAt||new Date().toISOString()]];
+    $('receiptRows').replaceChildren(); rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='receipt-row';const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=v;row.append(a,b);$('receiptRows').append(row);});
+    receiptText=rows.map(([k,v])=>`${k}: ${v}`).join('\n'); $('receipt').classList.add('show');
+  }
+  function finish(status,data){
+    stopTimers(); $('loadingIcon').classList.add('hidden'); $('progressTitle').textContent=status==='completed'?'Payment confirmed':status==='cancelled'?'Payment cancelled':'Payment failed'; $('progressHint').textContent=data.resultDesc||data.message||'Final result received from Lipa Haraka.'; setStep(4);
+    if(status==='completed'){ $('barFill').style.width='100%'; showNotice('success','Payment successful','Your M-Pesa payment has been confirmed by Lipa Haraka.'); showReceipt(data); }
+    else { showNotice(status==='cancelled'?'warning':'error',status==='cancelled'?'Payment cancelled':'Payment not completed',data.resultDesc||data.message||`Lipa Haraka reported status: ${status}`,data.callback||data.providerError||null); }
+    $('payButton').disabled=false;
+  }
+  async function pollStatus(checkoutId){
+    try{
+      const response=await fetch(`${BACKEND_URL}/api/payments/${encodeURIComponent(checkoutId)}`,{headers:{'Accept':'application/json'}});
+      const data=await response.json();
+      if(response.ok && data.ok){
+        if(data.status==='completed'||data.status==='failed'||data.status==='cancelled'){finish(data.status,data);return;}
+        setStep(4); $('progressTitle').textContent='STK sent — awaiting your PIN'; $('progressHint').textContent='Check your phone. Enter your M-Pesa PIN in the prompt, then wait for confirmation.';
+      }
+    }catch(error){ $('progressHint').textContent=`Status check temporarily unavailable: ${error.message}. The payment may still be processing.`; }
+    if(Date.now()-startedAt>180000){ stopTimers(); $('loadingIcon').classList.add('hidden'); $('progressTitle').textContent='Still awaiting confirmation'; $('progressHint').textContent='No final callback has arrived after 3 minutes. Do not pay again yet. Check your M-Pesa messages or contact support with the Checkout Request ID.'; showNotice('warning','Confirmation is delayed','The STK request was sent, but we have not received the final provider callback. This is not proof of payment failure.'); $('payButton').disabled=false; }
+  }
+  $('stkTab').addEventListener('click',()=>setMode('stk'));
+  $('depositTab').addEventListener('click',()=>setMode('deposit'));
+  function setMode(next){ mode=next; $('stkTab').classList.toggle('active',mode==='stk'); $('depositTab').classList.toggle('active',mode==='deposit'); $('stkTab').setAttribute('aria-selected',String(mode==='stk')); $('depositTab').setAttribute('aria-selected',String(mode==='deposit')); $('formTitle').textContent=mode==='stk'?'Pay with M-Pesa':'Collect to merchant wallet'; $('formSub').textContent=mode==='stk'?'Enter your phone number and amount. An M-Pesa prompt will be sent to your phone.':'Request an M-Pesa payment to fund the merchant wallet. This feature requires Lipa Haraka wallet-deposit approval.'; $('payButton').textContent=mode==='stk'?'Send STK prompt →':'Start wallet collection →'; $('amountHint').textContent=mode==='stk'?'Minimum KES 1 · Maximum KES 250,000.':'Minimum KES 10 · Maximum KES 250,000.'; $('amount').min=mode==='stk'?'1':'10'; clearNotice(); }
+  document.querySelectorAll('[data-amount]').forEach(btn=>btn.addEventListener('click',()=>{$('amount').value=btn.dataset.amount;}));
+  $('paymentForm').addEventListener('submit',async(event)=>{
+    event.preventDefault(); clearNotice();
+    const phoneInput=$('phone').value.trim(); const phone=normalizeKenyanPhone(phoneInput); const amount=Number($('amount').value);
+    if(!phoneInput){showNotice('error','Phone number required','Enter your M-Pesa number in the format 07XXXXXXXX or 7XXXXXXXX.');$('phone').focus();return;}
+    if(!phone){showNotice('error','Invalid phone number','Enter a valid Kenyan mobile number: 07XXXXXXXX or 7XXXXXXXX. Do not include +254; it is added automatically.');$('phone').focus();return;}
+    if(!Number.isSafeInteger(amount)||amount<(mode==='stk'?1:10)||amount>250000){showNotice('error','Invalid amount',`Enter a whole KES amount between ${mode==='stk'?1:10} and 250,000.`);$('amount').focus();return;}
+    if(BACKEND_URL.includes('YOUR-BACKEND-URL')){showNotice('error','Backend URL not configured','Edit BACKEND_URL near the bottom of index.html and set it to your deployed backend URL.');return;}
+    $('payButton').disabled=true; startProgress();
+    try{
+      const endpoint=mode==='stk'?'/api/stk':'/api/wallet-deposit';
+      const response=await fetch(`${BACKEND_URL}${endpoint}`,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({phone,amount})});
+      const data=await response.json().catch(()=>({ok:false,error:`Backend returned HTTP ${response.status} with a non-JSON response.`}));
+      if(!response.ok||!data.ok){stopTimers();$('loadingIcon').classList.add('hidden');$('progressTitle').textContent='Request failed';$('progressHint').textContent=data.error||data.message||'Backend request failed.';showNotice('error','Payment request rejected',data.error||data.message||`HTTP ${response.status}`,data.providerError||data);$('payButton').disabled=false;return;}
+      activeCheckoutId=data.checkoutRequestId;
+      $('progressTitle').textContent='STK prompt sent'; setStep(2);
+      showNotice('success','STK sent to your number',`Lipa Haraka accepted the request for ${data.phone||phone}. Check your phone and enter your M-Pesa PIN in the official prompt.`,data.provider||null);
+      if(!activeCheckoutId){$('progressHint').textContent='The provider did not return a checkout identifier, so this page cannot poll status. Wait for the M-Pesa confirmation message.'; $('payButton').disabled=false;return;}
+      $('progressHint').textContent=`Checkout Request ID: ${activeCheckoutId}. Check your phone and enter your M-Pesa PIN.`;
+      setStep(3); pollTimer=setInterval(()=>pollStatus(activeCheckoutId),3000); pollStatus(activeCheckoutId);
+    }catch(error){stopTimers();$('loadingIcon').classList.add('hidden');$('progressTitle').textContent='Connection error';$('progressHint').textContent=error.message;showNotice('error','Could not contact backend',error.message);$('payButton').disabled=false;}
+  });
+  $('copyReceipt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(receiptText);$('copyReceipt').textContent='Copied ✓';}catch{$('copyReceipt').textContent='Copy unavailable';}});
+</script>
+</body>
+</html>
